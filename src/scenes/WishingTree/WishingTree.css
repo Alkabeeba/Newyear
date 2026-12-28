@@ -1,0 +1,923 @@
+/* ==========================================================================
+   Scene 4: The Ancient Enchanted Wishing Tree
+   Hand-painted ancient twisting tree clearing paired with ten delicate
+   handmade illustrated wish cards, glowing lanterns, falling leaves,
+   and all nine friends gathered around the roots.
+   ========================================================================== */
+
+.wt-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: #07131e;
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+/* Single Three.js WebGL Mount */
+.wt-webgl-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wt-webgl-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.wt-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transform-origin: 48% 42%;
+  will-change: transform;
+}
+
+/* Bespoke painted Wishing Tree clearing graded into deep moonlit midnight */
+.wt-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(0.68) contrast(1.08) saturate(0.92) hue-rotate(-6deg);
+  transition: filter 2s var(--ease-gentle);
+}
+
+.wt-scene--awakened .wt-bg-image {
+  filter: brightness(0.86) contrast(1.06) saturate(1.1);
+}
+
+/* Deep midnight-navy night atmosphere */
+.wt-night-grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 18, 48, 0.72) 0%,
+    rgba(16, 30, 62, 0.46) 44%,
+    rgba(10, 22, 42, 0.54) 100%
+  );
+  mix-blend-mode: multiply;
+  transition: opacity 2s var(--ease-gentle);
+}
+
+.wt-scene--awakened .wt-night-grade {
+  opacity: 0.68;
+}
+
+/* Star-filled upper sky & luminous pale moon */
+.wt-night-sky {
+  position: absolute;
+  inset: 0 0 58% 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.wt-moon {
+  position: absolute;
+  top: clamp(2.8rem, 7vh, 5rem);
+  right: clamp(4.5rem, 12vw, 9.5rem);
+  width: clamp(44px, 5vw, 68px);
+  height: clamp(44px, 5vw, 68px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffdf5 0%, #f2e8cf 56%, #d0d8ee 100%);
+  box-shadow:
+    0 0 32px rgba(242, 238, 215, 0.72),
+    0 0 84px rgba(176, 198, 240, 0.42);
+}
+
+.wt-star {
+  position: absolute;
+  width: 2.8px;
+  height: 2.8px;
+  border-radius: 50%;
+  background: #fffcf0;
+  box-shadow: 0 0 8px rgba(255, 248, 218, 0.92);
+  animation: groveSoftPulse 3.2s ease-in-out infinite;
+}
+
+/* Golden illumination travelling up from the roots through the twisting trunk */
+.wt-root-light {
+  position: absolute;
+  left: 34%;
+  bottom: 18%;
+  width: 26%;
+  height: 54%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.28;
+  background: radial-gradient(
+    ellipse at 50% 84%,
+    rgba(255, 236, 168, 0.68) 0%,
+    rgba(232, 199, 125, 0.28) 44%,
+    rgba(232, 199, 125, 0) 74%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 2.2s var(--ease-gentle), transform 2.2s var(--ease-gentle);
+}
+
+.wt-scene--awakened .wt-root-light {
+  opacity: 0.95;
+  transform: scale(1.22);
+}
+
+/* Soft atmospheric sunlight & awakening radiance overlays */
+.wt-sunlight-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 44% 34%,
+    rgba(255, 238, 180, 0.24) 0%,
+    rgba(232, 199, 125, 0.08) 38%,
+    rgba(16, 40, 36, 0.12) 78%,
+    rgba(8, 22, 20, 0.42) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.wt-pulse-aura {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 90vw;
+  height: 68vh;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 246, 208, 0.52) 0%,
+    rgba(232, 199, 125, 0.22) 45%,
+    rgba(185, 166, 211, 0) 76%
+  );
+  mix-blend-mode: screen;
+}
+
+.wt-awakening-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 44% 38%,
+    rgba(255, 248, 214, 0.44) 0%,
+    rgba(232, 199, 125, 0.2) 42%,
+    rgba(185, 166, 211, 0.12) 68%,
+    rgba(16, 32, 28, 0) 90%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 2.2s var(--ease-gentle);
+}
+
+.wt-scene--awakened .wt-awakening-bloom {
+  opacity: 1;
+}
+
+.wt-ground-mist {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 24%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(160, 198, 190, 0) 0%,
+    rgba(128, 174, 166, 0.12) 55%,
+    rgba(18, 36, 30, 0.34) 100%
+  );
+}
+
+/* ---------- Header ---------- */
+.wt-header {
+  position: absolute;
+  top: clamp(0.75rem, 2.2vh, 1.5rem);
+  left: clamp(0.9rem, 2.4vw, 2rem);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.wt-header__eyebrow {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-magical-gold);
+  text-shadow: 0 2px 10px rgba(8, 18, 16, 0.85);
+}
+
+.wt-header__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-warm-cream);
+  text-shadow:
+    0 2px 14px rgba(8, 18, 16, 0.85),
+    0 0 22px rgba(232, 199, 125, 0.42);
+}
+
+/* ---------- Complementary Live Lanterns, Stars & Falling Leaves ---------- */
+.wt-decor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wt-dec-lantern {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+}
+
+.wt-dec-lantern__cord {
+  width: 1px;
+  background: rgba(242, 224, 174, 0.55);
+}
+
+.wt-dec-lantern__body {
+  position: relative;
+  width: 12px;
+  height: 17px;
+  border-radius: 3px 3px 5px 5px;
+  background: linear-gradient(180deg, #fff6d4 0%, #f0c86d 100%);
+  border: 1px solid #8c6223;
+  box-shadow: 0 0 14px rgba(248, 212, 120, 0.85);
+}
+
+.wt-dec-lantern-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 152, 0.72) 0%,
+    rgba(232, 199, 125, 0.24) 48%,
+    rgba(232, 199, 125, 0) 76%
+  );
+  opacity: 0.72;
+}
+
+.wt-decor-layer--awakened .wt-dec-lantern-halo {
+  transform: scale(1.7);
+  opacity: 1;
+}
+
+.wt-dec-lantern__core {
+  position: absolute;
+  inset: 3px;
+  border-radius: 2px;
+  background: #fffdf2;
+  opacity: 0.85;
+}
+
+.wt-dec-charm {
+  position: absolute;
+  font-size: 0.95rem;
+  opacity: 0.78;
+  text-shadow: 0 0 12px currentColor;
+}
+
+.wt-dec-leaf {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 6px;
+  border-radius: 75% 20% 75% 20%;
+  opacity: 0;
+}
+
+/* ---------- Ten Handmade Illustrated Wish Cards ---------- */
+.wt-ornaments-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  transition: transform 0.6s ease-out;
+}
+
+.wish-card-anchor {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+  will-change: left, top, transform;
+}
+
+.wish-card-swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0%;
+}
+
+/* Tiny twine knot touching the branch */
+.wish-card__knot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e8c77d;
+  box-shadow: 0 0 6px rgba(248, 224, 152, 0.85);
+}
+
+.wish-card__cord {
+  width: 1.5px;
+  background: linear-gradient(
+    180deg,
+    rgba(242, 228, 190, 0.82) 0%,
+    rgba(196, 158, 92, 0.92) 100%
+  );
+  box-shadow: 0 0 4px rgba(10, 20, 16, 0.45);
+}
+
+.wish-card {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0;
+  margin: -3px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  will-change: transform;
+}
+
+.wish-card__glow {
+  position: absolute;
+  inset: -34%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 190, 0.56) 0%,
+    rgba(232, 199, 125, 0.18) 52%,
+    rgba(232, 199, 125, 0) 78%
+  );
+  opacity: 0.65;
+  transition: opacity var(--duration-fast) var(--ease-gentle), transform var(--duration-fast) var(--ease-gentle);
+}
+
+/* Tiny brass attachment ring / eyelet */
+.wish-card__pin {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8c77d;
+  border: 1px solid #7d5b24;
+  z-index: 3;
+}
+
+.wish-card__paper {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(112, 84, 58, 0.62);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 252, 244, 0.55),
+    inset 0 0 0 3px rgba(150, 118, 82, 0.25),
+    0 8px 18px rgba(8, 18, 15, 0.52);
+  transition:
+    transform var(--duration-fast) var(--ease-gentle),
+    box-shadow var(--duration-fast) var(--ease-gentle),
+    filter var(--duration-fast) var(--ease-gentle);
+}
+
+.wish-card__art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Handmade card shapes (square, rectangular, diamond, scroll) */
+.wish-card--square .wish-card__paper {
+  width: clamp(42px, 4.1vw, 54px);
+  height: clamp(42px, 4.1vw, 54px);
+  padding: 5px;
+  border-radius: 7px 9px 6px 10px;
+}
+
+.wish-card--rect .wish-card__paper {
+  width: clamp(48px, 4.6vw, 60px);
+  height: clamp(38px, 3.6vw, 48px);
+  padding: 4px 6px;
+  border-radius: 8px 6px 10px 7px;
+}
+
+.wish-card--diamond .wish-card__paper {
+  width: clamp(40px, 3.9vw, 50px);
+  height: clamp(40px, 3.9vw, 50px);
+  padding: 6px;
+  border-radius: 6px;
+  transform: rotate(45deg);
+}
+
+.wish-card--diamond .wish-card__art {
+  transform: rotate(-45deg);
+}
+
+.wish-card--scroll .wish-card__paper {
+  width: clamp(38px, 3.7vw, 48px);
+  height: clamp(48px, 4.7vw, 60px);
+  padding: 6px 4px;
+  border-radius: 10px 10px 4px 4px;
+  border-top: 3px solid #a8804e;
+  border-bottom: 3px solid #a8804e;
+}
+
+/* Soft muted pastel handmade paper washes */
+.wish-card--tone-cream .wish-card__paper {
+  background: linear-gradient(160deg, #fcf6e8 0%, #eadbbf 100%);
+}
+.wish-card--tone-rose .wish-card__paper {
+  background: linear-gradient(160deg, #f8e5e3 0%, #e5c3c0 100%);
+}
+.wish-card--tone-lavender .wish-card__paper {
+  background: linear-gradient(160deg, #f0e8fa 0%, #d4c4e8 100%);
+}
+.wish-card--tone-gold .wish-card__paper {
+  background: linear-gradient(160deg, #fcf0d0 0%, #e8ce8e 100%);
+}
+.wish-card--tone-sage .wish-card__paper {
+  background: linear-gradient(160deg, #eaf0e6 0%, #c6d5be 100%);
+}
+
+/* Hover / focus elevation & glow */
+.wish-card:hover .wish-card__paper,
+.wish-card:focus-visible .wish-card__paper {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 252, 244, 0.8),
+    0 12px 26px rgba(248, 224, 152, 0.58),
+    0 0 22px rgba(232, 199, 125, 0.65);
+}
+
+.wish-card:not(.wish-card--diamond):hover .wish-card__paper,
+.wish-card:not(.wish-card--diamond):focus-visible .wish-card__paper {
+  transform: scale(1.16) translateY(-3px);
+}
+
+.wish-card--diamond:hover .wish-card__paper,
+.wish-card--diamond:focus-visible .wish-card__paper {
+  transform: rotate(45deg) scale(1.16);
+}
+
+.wish-card:hover .wish-card__glow,
+.wish-card:focus-visible .wish-card__glow {
+  opacity: 1;
+  transform: scale(1.38);
+}
+
+.wish-card:focus-visible {
+  outline: 2px solid var(--color-gold-bright);
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* Discovered sparkle seal */
+.wish-card__discovered-seal {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  z-index: 4;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+  color: #5c4018;
+  background: linear-gradient(135deg, #fff8d6 0%, #e8c77d 100%);
+  border: 1px solid #9e7430;
+  box-shadow: 0 0 10px rgba(255, 238, 174, 0.9);
+}
+
+.wish-card-anchor--discovered .wish-card__glow {
+  opacity: 0.9;
+}
+
+.wish-card-anchor--awakened .wish-card__glow {
+  opacity: 1;
+  transform: scale(1.55);
+  animation: groveSoftPulse 2s ease-in-out infinite;
+}
+
+/* ---------- Nine Friends Arranged Around the Tree Roots & Clearing ---------- */
+.wt-cast {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: transform 0.55s ease-out;
+}
+
+.wt-actor--owl { left: 19%; bottom: 54%; width: clamp(60px, 5.6vw, 78px); }
+.wt-actor--phoenix { right: 30%; top: 38%; width: clamp(78px, 7.6vw, 108px); }
+.wt-actor--unicorn { right: 11%; bottom: 21%; width: clamp(94px, 9.6vw, 134px); }
+.wt-actor--nine { right: 24%; bottom: 13%; width: clamp(98px, 10vw, 138px); }
+.wt-actor--dragon { left: 48%; bottom: 16%; width: clamp(82px, 8.2vw, 114px); }
+.wt-actor--fox { left: 33%; bottom: 8%; width: clamp(76px, 7.6vw, 106px); }
+.wt-actor--rabbit { left: 15%; bottom: 10%; width: clamp(68px, 6.8vw, 94px); }
+.wt-actor--squirrel { left: 25%; bottom: 18%; width: clamp(64px, 6.4vw, 88px); }
+.wt-actor--hedgehog { right: 38%; bottom: 8%; width: clamp(56px, 5.4vw, 76px); }
+
+/* ---------- Discovery Counter & Revisit Scroll ---------- */
+.wish-tracker {
+  position: absolute;
+  top: clamp(0.75rem, 2.2vh, 1.5rem);
+  right: clamp(0.9rem, 2.4vw, 2rem);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.wish-tracker__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(232, 199, 125, 0.58);
+  background: rgba(14, 30, 26, 0.78);
+  color: var(--color-warm-cream);
+  font-family: var(--font-title);
+  font-size: clamp(0.7rem, 1.15vw, 0.8rem);
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(6, 14, 11, 0.42);
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.wish-tracker__pill:hover {
+  background: rgba(28, 52, 44, 0.9);
+  border-color: var(--color-magical-gold);
+}
+
+.wish-tracker__drawer {
+  margin-top: 0.55rem;
+  width: min(86vw, 21rem);
+  max-height: 56vh;
+  overflow-y: auto;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(14, 28, 24, 0.92);
+  border: 1px solid var(--color-gold-border);
+  box-shadow:
+    inset 0 0 0 3px rgba(14, 28, 24, 0.55),
+    inset 0 0 0 4px rgba(232, 199, 125, 0.18),
+    0 20px 44px rgba(5, 12, 10, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.wish-tracker__drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.wish-tracker__drawer-title {
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-magical-gold);
+}
+
+.wish-tracker__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-cream-soft);
+}
+
+.wish-tracker__close:hover {
+  background: rgba(232, 199, 125, 0.16);
+  color: var(--color-warm-cream);
+}
+
+.wish-tracker__empty {
+  font-family: var(--font-dialogue);
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--color-cream-soft);
+}
+
+.wish-tracker__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.wish-tracker__item {
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(232, 199, 125, 0.22);
+  background: rgba(242, 232, 213, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle);
+}
+
+.wish-tracker__item:hover {
+  background: rgba(232, 199, 125, 0.14);
+  border-color: rgba(232, 199, 125, 0.55);
+}
+
+.wish-tracker__item-num {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--color-magical-gold);
+}
+
+.wish-tracker__item-preview {
+  font-family: var(--font-dialogue);
+  font-size: 0.94rem;
+  color: var(--color-warm-cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Magical Parchment Wish Reveal Modal ---------- */
+.wish-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(22, 38, 32, 0.58) 0%,
+    rgba(6, 16, 14, 0.82) 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.wish-parchment {
+  position: relative;
+  width: min(92vw, 32rem);
+  padding: 2.3rem 2.1rem 2rem;
+  text-align: center;
+  border-radius: 1.1rem;
+  background: linear-gradient(175deg, #fbf4e3 0%, #f1e2c3 58%, #e9d5b0 100%);
+  border: 2px solid #cfa04e;
+  color: #21372f;
+  box-shadow:
+    inset 0 0 0 6px rgba(251, 244, 227, 0.65),
+    inset 0 0 0 7.5px rgba(212, 168, 86, 0.45),
+    0 0 54px rgba(232, 199, 125, 0.48),
+    0 24px 60px rgba(4, 10, 8, 0.65);
+}
+
+.wish-parchment__corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #b48436;
+  pointer-events: none;
+}
+.wish-parchment__corner--tl { top: 12px; left: 12px; border-top: 2px solid; border-left: 2px solid; }
+.wish-parchment__corner--tr { top: 12px; right: 12px; border-top: 2px solid; border-right: 2px solid; }
+.wish-parchment__corner--bl { bottom: 12px; left: 12px; border-bottom: 2px solid; border-left: 2px solid; }
+.wish-parchment__corner--br { bottom: 12px; right: 12px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.wish-parchment__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(138, 100, 38, 0.35);
+  background: rgba(255, 250, 238, 0.68);
+  color: #3a4f44;
+  transition: background-color var(--duration-fast) var(--ease-gentle), transform var(--duration-fast) var(--ease-gentle);
+}
+
+.wish-parchment__close:hover {
+  background: #fff9eb;
+  transform: scale(1.06);
+}
+
+.wish-parchment__emblem {
+  font-size: 1.85rem;
+  line-height: 1;
+  color: #a6782a;
+  margin-bottom: 0.45rem;
+  text-shadow: 0 0 12px rgba(232, 199, 125, 0.7);
+}
+
+.wish-parchment__eyebrow {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6d5528;
+}
+
+.wish-parchment__divider {
+  width: 68%;
+  height: 1px;
+  margin: 1rem auto;
+  background: linear-gradient(
+    90deg,
+    rgba(168, 124, 48, 0) 0%,
+    rgba(168, 124, 48, 0.62) 50%,
+    rgba(168, 124, 48, 0) 100%
+  );
+}
+
+.wish-parchment__message {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2.5vw, 1.56rem);
+  font-weight: 500;
+  line-height: 1.52;
+  color: #1e332b;
+  margin: 0;
+}
+
+/* ---------- Optional Continuation Button ---------- */
+.wt-footer-cta {
+  position: absolute;
+  bottom: clamp(0.8rem, 2.2vh, 1.5rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 22;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.wt-continue-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.56rem 1.35rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(232, 199, 125, 0.58);
+  background: rgba(14, 30, 26, 0.74);
+  color: var(--color-warm-cream);
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(6, 14, 11, 0.42);
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    transform var(--duration-fast) var(--ease-gentle),
+    box-shadow var(--duration-fast) var(--ease-gentle);
+}
+
+.wt-continue-btn:hover {
+  background: rgba(28, 52, 44, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(232, 199, 125, 0.45);
+}
+
+.wt-continue-btn--awakened {
+  border-color: var(--color-gold-bright);
+  background: linear-gradient(135deg, #3a5c4b 0%, #5a4626 100%);
+  box-shadow: 0 0 28px rgba(232, 199, 125, 0.62);
+  animation: groveGentleFloat 2.8s ease-in-out infinite;
+}
+
+.wt-ready-note {
+  pointer-events: none;
+  padding: 0.46rem 1.15rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(232, 199, 125, 0.45);
+  background: rgba(14, 28, 24, 0.82);
+  color: var(--color-gold-bright);
+  font-family: var(--font-dialogue);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* ---------- Hush & Arrival Veils ---------- */
+.wt-hush {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  background-color: #091714;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wt-arrival-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #101d3b 0%,
+    #3f3564 46%,
+    #a8716b 100%
+  );
+}
+
+/* ---------- Responsive Framing ---------- */
+@media (max-width: 768px) {
+  .wt-header {
+    top: 0.65rem;
+    left: 0.7rem;
+  }
+  .wt-header__title {
+    font-size: 0.98rem;
+  }
+
+  .wish-tracker {
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+  .wish-tracker__pill {
+    padding: 0.4rem 0.72rem;
+    font-size: 0.64rem;
+  }
+
+  .wish-card__cord {
+    max-height: 22px;
+  }
+  .wish-card--square .wish-card__paper { width: 34px; height: 34px; padding: 3px; }
+  .wish-card--rect .wish-card__paper { width: 38px; height: 30px; padding: 2px 4px; }
+  .wish-card--diamond .wish-card__paper { width: 32px; height: 32px; padding: 4px; }
+  .wish-card--scroll .wish-card__paper { width: 30px; height: 38px; padding: 4px 3px; }
+
+  .wt-actor--owl { left: 8%; bottom: 52%; width: 52px; }
+  .wt-actor--phoenix { right: 20%; top: 38%; width: 64px; }
+  .wt-actor--unicorn { right: 4%; bottom: 20%; width: 74px; }
+  .wt-actor--nine { right: 18%; bottom: 13%; width: 78px; }
+  .wt-actor--dragon { left: 48%; bottom: 16%; width: 68px; }
+  .wt-actor--fox { left: 30%; bottom: 9%; width: 64px; }
+  .wt-actor--rabbit { left: 8%; bottom: 11%; width: 56px; }
+  .wt-actor--squirrel { left: 20%; bottom: 19%; width: 54px; }
+  .wt-actor--hedgehog { right: 34%; bottom: 9%; width: 48px; }
+
+  .wish-parchment {
+    padding: 2rem 1.35rem 1.65rem;
+  }
+}

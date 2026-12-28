@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Scene 5: The Grand Gathering Under the Stars
+   Rich midnight woodland clearing with all nine friends, lanterns, fairy lights,
+   treat tables, cozy blanket nook, and heartfelt Gathering Moment.
+   ========================================================================== */
+
+.gt-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #060d24 0%, #0d1a3b 48%, #15282c 100%);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.gt-camera {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  transform-origin: 50% 56%;
+  will-change: transform;
+}
+
+.gt-night-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gt-moon {
+  position: absolute;
+  top: clamp(2.4rem, 6.5vh, 4.6rem);
+  right: clamp(2.8rem, 10vw, 8.5rem);
+  width: clamp(48px, 5.4vw, 74px);
+  height: clamp(48px, 5.4vw, 74px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffef7 0%, #f2e8cf 56%, #cbd4ee 100%);
+  box-shadow:
+    0 0 36px rgba(242, 238, 215, 0.78),
+    0 0 94px rgba(176, 198, 240, 0.46);
+}
+
+.gt-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffdf2;
+  box-shadow: 0 0 8px rgba(255, 248, 220, 0.9);
+  animation: groveSoftPulse 3s ease-in-out infinite;
+}
+
+.gt-bg-tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.44;
+  filter: brightness(0.68) contrast(1.08) hue-rotate(-8deg);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 1) 100%);
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 2s var(--ease-gentle), filter 2s var(--ease-gentle);
+}
+
+.gt-scene--gathered .gt-bg-tree {
+  opacity: 0.6;
+  filter: brightness(0.84) saturate(1.12);
+}
+
+.gt-env-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.gt-lanterns {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gt-lantern {
+  position: absolute;
+  width: 13px;
+  height: 17px;
+  border-radius: 4px;
+  background: radial-gradient(circle, #fff8d4 0%, #f0c264 70%);
+  box-shadow: 0 0 24px 7px rgba(248, 210, 118, 0.68);
+  opacity: 0.82;
+  transition: box-shadow 2s var(--ease-gentle), transform 2s var(--ease-gentle);
+}
+
+.gt-scene--gathered .gt-lantern {
+  box-shadow: 0 0 34px 12px rgba(255, 224, 140, 0.92);
+}
+
+/* ---------- Nine Friends & Gathering Moment Glide ---------- */
+.gt-cast {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  transition: transform 0.55s ease-out;
+}
+
+.gt-cast .actor {
+  transition: left 2.2s var(--ease-gentle), right 2.2s var(--ease-gentle), bottom 2.2s var(--ease-gentle);
+}
+
+.gt-actor--phoenix { left: 46%; top: 18%; width: clamp(92px, 9.6vw, 130px); }
+.gt-actor--owl { left: 13%; bottom: 56%; width: clamp(78px, 7.6vw, 104px); }
+.gt-actor--unicorn { left: 18%; bottom: 22%; width: clamp(114px, 11.6vw, 158px); }
+.gt-actor--nine { right: 19%; bottom: 22%; width: clamp(118px, 12vw, 162px); }
+.gt-actor--dragon { right: 8%; bottom: 30%; width: clamp(96px, 9.6vw, 132px); }
+.gt-actor--fox { left: 10%; bottom: 11%; width: clamp(94px, 9.2vw, 126px); }
+.gt-actor--rabbit { left: 32%; bottom: 10%; width: clamp(82px, 8vw, 112px); }
+.gt-actor--squirrel { right: 34%; bottom: 10%; width: clamp(78px, 7.6vw, 106px); }
+.gt-actor--hog { right: 12%; bottom: 9%; width: clamp(70px, 6.8vw, 94px); }
+
+/* Gathering Moment: all nine move gently closer into a cozy circle */
+.gt-cast--gathered .gt-actor--unicorn { left: 26%; bottom: 19%; }
+.gt-cast--gathered .gt-actor--nine { right: 25%; bottom: 19%; }
+.gt-cast--gathered .gt-actor--dragon { right: 16%; bottom: 25%; }
+.gt-cast--gathered .gt-actor--fox { left: 17%; bottom: 11%; }
+.gt-cast--gathered .gt-actor--rabbit { left: 37%; bottom: 10%; }
+.gt-cast--gathered .gt-actor--squirrel { right: 36%; bottom: 10%; }
+.gt-cast--gathered .gt-actor--hog { right: 19%; bottom: 10%; }
+
+/* ---------- Header & Heartfelt Poetic Quote ---------- */
+.gt-header {
+  position: absolute;
+  top: clamp(0.9rem, 2.8vh, 1.9rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(90vw, 38rem);
+  text-align: center;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.gt-header__eyebrow {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-magical-gold);
+}
+
+.gt-header__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.3rem, 2.8vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-warm-cream);
+  text-shadow: 0 2px 22px rgba(8, 14, 34, 0.85), 0 0 26px rgba(232, 199, 125, 0.38);
+}
+
+.gt-quote {
+  position: absolute;
+  top: clamp(5.4rem, 13vh, 7.6rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(88vw, 38rem);
+  text-align: center;
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.44rem);
+  line-height: 1.45;
+  color: #fff6dc;
+  text-shadow: 0 2px 18px rgba(6, 12, 30, 0.9), 0 0 22px rgba(232, 199, 125, 0.45);
+}
+
+.gt-quote--visible {
+  opacity: 1;
+}
+
+/* ---------- Action CTA ---------- */
+.gt-cta {
+  position: absolute;
+  bottom: clamp(0.9rem, 2.6vh, 1.8rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 16;
+  display: flex;
+  justify-content: center;
+}
+
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.55rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(248, 228, 168, 0.72);
+  background: rgba(20, 32, 58, 0.78);
+  color: var(--color-gold-bright);
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(232, 199, 125, 0.34);
+  transition: transform var(--duration-fast) var(--ease-gentle), box-shadow var(--duration-fast) var(--ease-gentle);
+}
+
+.gt-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 34px rgba(232, 199, 125, 0.62);
+}
+
+.gt-btn--ready {
+  background: linear-gradient(135deg, rgba(46, 68, 102, 0.92) 0%, rgba(92, 68, 42, 0.92) 100%);
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 0 32px rgba(232, 199, 125, 0.6);
+  animation: groveGentleFloat 2.8s ease-in-out infinite;
+}
+
+.gt-arrival-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: #0a1430;
+}
+
+/* ---------- Mobile Responsive Framing ---------- */
+@media (max-width: 768px) {
+  .gt-actor--phoenix { left: 42%; top: 20%; width: 72px; }
+  .gt-actor--owl { left: 4%; bottom: 54%; width: 62px; }
+  .gt-actor--unicorn { left: 6%; bottom: 24%; width: 84px; }
+  .gt-actor--nine { right: 6%; bottom: 24%; width: 88px; }
+  .gt-actor--dragon { right: 2%; bottom: 36%; width: 76px; }
+  .gt-actor--fox { left: 4%; bottom: 12%; width: 70px; }
+  .gt-actor--rabbit { left: 26%; bottom: 11%; width: 62px; }
+  .gt-actor--squirrel { right: 28%; bottom: 11%; width: 58px; }
+  .gt-actor--hog { right: 4%; bottom: 10%; width: 54px; }
+
+  .gt-cast--gathered .gt-actor--unicorn { left: 12%; bottom: 22%; }
+  .gt-cast--gathered .gt-actor--nine { right: 12%; bottom: 22%; }
+  .gt-cast--gathered .gt-actor--fox { left: 8%; bottom: 12%; }
+  .gt-cast--gathered .gt-actor--hog { right: 8%; bottom: 11%; }
+}

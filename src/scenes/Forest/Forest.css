@@ -1,0 +1,882 @@
+/* ==========================================================================
+   Scene 2: The Five Enchanted Chapters
+   Unified styling for the continuous storybook forest journey across:
+   I. Mysterious Forest (deep green)
+   II. Glowing Mushroom Woods (lavender, emerald & purple)
+   III. Moonlit Blue Forest (blue, cyan & silver + prominent bridge)
+   IV. Golden Woodland (warm golden sunlight, butterflies, petals)
+   V. Woodland Village Reveal (warm cream, sage, dusty rose & gold + 9 inhabitants)
+   ========================================================================== */
+
+.forest-journey {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background-color: #0b1915;
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.forest-chapter-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: opacity, transform;
+  transform-origin: 50% 54%;
+}
+
+.chapter {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.chapter-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.chapter-mist {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  height: 36%;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(20px);
+}
+
+.ch1-mist {
+  background: radial-gradient(
+    ellipse at 50% 72%,
+    rgba(110, 152, 134, 0.32) 0%,
+    rgba(28, 56, 46, 0.16) 52%,
+    rgba(12, 24, 20, 0) 82%
+  );
+}
+
+.ch3-mist {
+  background: radial-gradient(
+    ellipse at 50% 74%,
+    rgba(154, 218, 242, 0.28) 0%,
+    rgba(38, 86, 118, 0.14) 50%,
+    rgba(10, 26, 42, 0) 82%
+  );
+}
+
+/* ---------- Prominent Moonlit Bridge (Chapter 3) ---------- */
+.chapter-moonlit-bridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  bottom: clamp(1rem, 4.5vh, 3.4rem);
+  width: min(94vw, 60rem);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wooden-bridge__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 28px rgba(4, 14, 24, 0.56));
+}
+
+/* ---------- Ambient Discoveries Layer ---------- */
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+  transition: transform 0.6s ease-out;
+}
+
+.ambient-mote {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+/* Chapter-specific luminous palette tints */
+.ambient-layer--green .ambient-mote--0,
+.ambient-layer--gold .ambient-mote--0,
+.ambient-layer--village .ambient-mote--0 {
+  background: radial-gradient(circle, #fffaf0 0%, #f5dc96 48%, rgba(232, 199, 125, 0) 100%);
+  box-shadow: 0 0 12px 3px rgba(232, 199, 125, 0.55);
+}
+
+.ambient-layer--green .ambient-mote--1,
+.ambient-layer--green .ambient-mote--2,
+.ambient-layer--village .ambient-mote--2 {
+  background: radial-gradient(circle, #fffaf0 0%, #f2e8d5 46%, rgba(242, 232, 213, 0) 100%);
+  box-shadow: 0 0 10px 2px rgba(242, 232, 213, 0.48);
+}
+
+.ambient-layer--purple .ambient-mote--0,
+.ambient-layer--purple .ambient-mote--1 {
+  background: radial-gradient(circle, #fffaff 0%, #d4b8f2 48%, rgba(185, 166, 211, 0) 100%);
+  box-shadow: 0 0 13px 3px rgba(185, 166, 211, 0.62);
+}
+
+.ambient-layer--purple .ambient-mote--2 {
+  background: radial-gradient(circle, #fffaf0 0%, #e8c77d 48%, rgba(232, 199, 125, 0) 100%);
+  box-shadow: 0 0 12px 3px rgba(232, 199, 125, 0.56);
+}
+
+.ambient-layer--blue .ambient-mote--0,
+.ambient-layer--blue .ambient-mote--1 {
+  background: radial-gradient(circle, #ffffff 0%, #a8e4ff 48%, rgba(126, 205, 240, 0) 100%);
+  box-shadow: 0 0 13px 3px rgba(142, 222, 250, 0.62);
+}
+
+.ambient-layer--blue .ambient-mote--2 {
+  background: radial-gradient(circle, #f8fbff 0%, #d5e6f7 46%, rgba(210, 230, 248, 0) 100%);
+  box-shadow: 0 0 10px 2px rgba(210, 236, 255, 0.52);
+}
+
+.ambient-layer--gold .ambient-mote--1,
+.ambient-layer--gold .ambient-mote--2,
+.ambient-layer--village .ambient-mote--1 {
+  background: radial-gradient(circle, #fff5f5 0%, #f0baba 45%, rgba(217, 156, 154, 0) 100%);
+  box-shadow: 0 0 10px 2px rgba(217, 156, 154, 0.45);
+}
+
+.ambient-butterfly {
+  position: absolute;
+  width: 28px;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(232, 199, 125, 0.45));
+}
+
+.ambient-petal {
+  position: absolute;
+  border-radius: 70% 25% 70% 25%;
+  opacity: 0.72;
+  will-change: transform, opacity;
+}
+
+/* ---------- Reusable Character SVG & Floating Speech Bubble ---------- */
+.chapter-cast {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: transform 0.55s ease-out;
+}
+
+.actor {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.actor-hit {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 10px;
+  margin: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition:
+    transform var(--duration-fast) var(--ease-gentle),
+    filter var(--duration-fast) var(--ease-gentle);
+}
+
+.actor-hit:hover,
+.actor-hit--hovered {
+  transform: scale(1.045) translateY(-3px);
+  filter: brightness(1.07) drop-shadow(0 0 18px rgba(232, 199, 125, 0.52));
+}
+
+.actor-hit:focus-visible {
+  outline: 2px solid var(--color-magical-gold);
+  outline-offset: 4px;
+}
+
+/* Guarantee hidden inactive chapters never intercept clicks on active characters */
+.forest-chapter-slot[aria-hidden='true'] .actor-hit {
+  pointer-events: none;
+}
+
+.char-svg-wrap {
+  width: 100%;
+  filter: drop-shadow(0 12px 20px rgba(6, 15, 12, 0.5));
+}
+
+.char-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.char-bubble {
+  position: relative;
+  margin-bottom: 0.38rem;
+  padding: 0.48rem 0.96rem;
+  max-width: min(44vw, 14.5rem);
+  text-align: center;
+  border-radius: 1.1rem;
+  background: linear-gradient(180deg, #faf4e6 0%, #efe2c9 100%);
+  border: 1.5px solid rgba(212, 174, 98, 0.85);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 250, 238, 0.68),
+    0 10px 24px rgba(8, 18, 14, 0.42),
+    0 0 18px rgba(232, 199, 125, 0.24);
+  will-change: transform, opacity;
+}
+
+.char-bubble--moonlit {
+  background: linear-gradient(180deg, #f0f8ff 0%, #d8ecfa 100%);
+  border-color: rgba(154, 214, 240, 0.85);
+  box-shadow:
+    inset 0 0 0 2px rgba(244, 252, 255, 0.72),
+    0 10px 26px rgba(6, 18, 30, 0.48),
+    0 0 20px rgba(142, 216, 248, 0.32);
+}
+
+.char-bubble__sparkle {
+  position: absolute;
+  top: -5px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #fffaf0 0%, #e8c77d 100%);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(232, 199, 125, 0.88);
+}
+
+.char-bubble--moonlit .char-bubble__sparkle {
+  background: linear-gradient(135deg, #ffffff 0%, #9de0f4 100%);
+  box-shadow: 0 0 8px rgba(157, 224, 244, 0.92);
+}
+
+.char-bubble__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.22;
+  color: #1f362e;
+}
+
+.char-bubble--moonlit .char-bubble__text {
+  color: #152b3e;
+}
+
+.char-bubble__tail {
+  position: absolute;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  background: #efe2c9;
+  border-right: 1.5px solid rgba(212, 174, 98, 0.85);
+  border-bottom: 1.5px solid rgba(212, 174, 98, 0.85);
+  transform: rotate(45deg);
+  border-radius: 0 0 2px 0;
+}
+
+.char-bubble--moonlit .char-bubble__tail {
+  background: #d8ecfa;
+  border-color: rgba(154, 214, 240, 0.85);
+}
+
+.char-bubble--tail-left .char-bubble__tail {
+  left: 26%;
+}
+
+.char-bubble--tail-center .char-bubble__tail {
+  left: calc(50% - 5.5px);
+}
+
+.char-bubble--tail-right .char-bubble__tail {
+  right: 26%;
+}
+
+/* ---------- Chapter 1 Character Placement ---------- */
+.actor--ch1-fox {
+  left: clamp(18%, 25vw, 30%);
+  bottom: clamp(12%, 17vh, 22%);
+  width: clamp(120px, 12.5vw, 168px);
+}
+.actor--ch1-rabbit {
+  right: clamp(20%, 27vw, 31%);
+  bottom: clamp(14%, 19vh, 24%);
+  width: clamp(104px, 11vw, 148px);
+}
+.actor--ch1-hedgehog {
+  left: clamp(42%, 46vw, 49%);
+  bottom: clamp(9%, 13vh, 17%);
+  width: clamp(82px, 8.2vw, 112px);
+}
+
+/* ---------- Chapter 2 Character Placement ---------- */
+.actor--ch2-squirrel {
+  left: clamp(17%, 24vw, 28%);
+  bottom: clamp(13%, 17vh, 22%);
+  width: clamp(112px, 11.5vw, 154px);
+}
+.actor--ch2-owl {
+  right: clamp(22%, 29vw, 34%);
+  bottom: clamp(58%, 62vh, 66%);
+  width: clamp(102px, 10.5vw, 140px);
+}
+.actor--ch2-dragon {
+  right: clamp(16%, 22vw, 26%);
+  bottom: clamp(13%, 18vh, 22%);
+  width: clamp(126px, 13.5vw, 182px);
+}
+
+/* ---------- Chapter 3 Character Placement ---------- */
+.actor--ch3-nine {
+  left: clamp(17%, 24vw, 30%);
+  bottom: clamp(26%, 30vh, 36%);
+  width: clamp(142px, 15vw, 210px);
+}
+.actor--ch3-phoenix {
+  right: clamp(18%, 25vw, 30%);
+  top: clamp(16%, 21vh, 25%);
+  width: clamp(138px, 14.5vw, 200px);
+}
+
+/* ---------- Chapter 4 Character Placement ---------- */
+.actor--ch4-unicorn {
+  left: clamp(32%, 38vw, 42%);
+  bottom: clamp(18%, 22vh, 26%);
+  width: clamp(140px, 15.5vw, 210px);
+}
+.actor--ch4-fox {
+  left: clamp(11%, 16vw, 20%);
+  bottom: clamp(11%, 15vh, 19%);
+  width: clamp(108px, 11vw, 148px);
+}
+.actor--ch4-rabbit {
+  right: clamp(24%, 29vw, 33%);
+  bottom: clamp(11%, 14vh, 18%);
+  width: clamp(98px, 10vw, 136px);
+}
+.actor--ch4-squirrel {
+  right: clamp(9%, 13vw, 17%);
+  bottom: clamp(17%, 21vh, 25%);
+  width: clamp(96px, 9.6vw, 130px);
+}
+
+/* ---------- Chapter 5: All Nine Characters in Woodland Village ---------- */
+.actor--v-phoenix {
+  left: 56%;
+  top: 12%;
+  width: clamp(92px, 9.5vw, 130px);
+}
+.actor--v-owl {
+  left: 16%;
+  top: 32%;
+  width: clamp(78px, 7.6vw, 104px);
+}
+.actor--v-dragon {
+  right: 12%;
+  bottom: 34%;
+  width: clamp(98px, 9.5vw, 130px);
+}
+.actor--v-unicorn {
+  left: 34%;
+  bottom: 28%;
+  width: clamp(108px, 11vw, 148px);
+}
+.actor--v-nine {
+  right: 26%;
+  bottom: 26%;
+  width: clamp(114px, 11.5vw, 156px);
+}
+.actor--v-fox {
+  left: 22%;
+  bottom: 12%;
+  width: clamp(96px, 9.2vw, 128px);
+}
+.actor--v-rabbit {
+  right: 18%;
+  bottom: 12%;
+  width: clamp(86px, 8.2vw, 114px);
+}
+.actor--v-squirrel {
+  left: 44%;
+  bottom: 11%;
+  width: clamp(78px, 7.4vw, 102px);
+}
+.actor--v-hedgehog {
+  left: 57%;
+  bottom: 9%;
+  width: clamp(68px, 6.4vw, 88px);
+}
+
+.village-tree-hint {
+  position: absolute;
+  top: clamp(5.2rem, 12.5vh, 7.2rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(86vw, 28rem);
+  text-align: center;
+  z-index: 8;
+  pointer-events: none;
+  font-family: var(--font-dialogue);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  color: #fff6dc;
+  text-shadow: 0 2px 14px rgba(32, 42, 34, 0.72);
+}
+
+/* ---------- Subtle Floating Chapter Header ---------- */
+.forest-chapter-header {
+  position: absolute;
+  top: clamp(0.9rem, 2.8vh, 1.9rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(90vw, 36rem);
+  text-align: center;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.forest-chapter-header__num {
+  display: block;
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-magical-gold);
+  text-shadow: 0 2px 12px rgba(8, 16, 14, 0.75);
+}
+
+.forest-chapter-header__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--color-warm-cream);
+  text-shadow:
+    0 2px 18px rgba(8, 16, 14, 0.75),
+    0 0 24px rgba(232, 199, 125, 0.28);
+}
+
+/* ---------- Right-Edge Progress Dots ---------- */
+.forest-progress {
+  position: absolute;
+  right: clamp(0.75rem, 2.2vw, 1.65rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.forest-progress__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 199, 125, 0.6);
+  background: rgba(242, 232, 213, 0.16);
+  transition:
+    transform var(--duration-normal) var(--ease-gentle),
+    background-color var(--duration-normal) var(--ease-gentle),
+    box-shadow var(--duration-normal) var(--ease-gentle);
+}
+
+.forest-progress__dot--passed {
+  background: rgba(232, 199, 125, 0.56);
+}
+
+.forest-progress__dot--active {
+  background: var(--color-magical-gold);
+  transform: scale(1.4);
+  box-shadow: 0 0 12px rgba(232, 199, 125, 0.88);
+}
+
+/* ---------- Minimal Forward/Back Stepping Cues ---------- */
+.forest-path-cues {
+  position: absolute;
+  bottom: clamp(0.85rem, 2.4vh, 1.6rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.forest-cue {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 199, 125, 0.58);
+  background: rgba(16, 34, 28, 0.56);
+  color: var(--color-magical-gold);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 18px rgba(232, 199, 125, 0.22);
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    transform var(--duration-fast) var(--ease-gentle);
+}
+
+.forest-cue:hover {
+  background: rgba(232, 199, 125, 0.22);
+  transform: translateY(-2px);
+}
+
+.forest-cue--forward {
+  animation: groveGentleFloat 2.8s ease-in-out infinite;
+}
+
+.forest-cue--enter-village {
+  width: auto;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(24, 44, 36, 0.78);
+  animation: groveGentleFloat 2.8s ease-in-out infinite;
+}
+
+/* ---------- Arrival Veil from Scene 1 ---------- */
+.forest-arrival-veil {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    #fff7dc 0%,
+    #e8c77d 45%,
+    rgba(185, 166, 211, 0.72) 100%
+  );
+}
+
+/* ---------- Mobile Responsive Framing ---------- */
+@media (max-width: 768px) {
+  .char-bubble {
+    max-width: min(56vw, 12rem);
+    padding: 0.4rem 0.76rem;
+  }
+
+  .char-bubble__text {
+    font-size: 0.88rem;
+  }
+
+  .actor--ch1-fox {
+    left: 6%;
+    width: 108px;
+  }
+  .actor--ch1-rabbit {
+    right: 6%;
+    width: 96px;
+  }
+  .actor--ch1-hedgehog {
+    left: 39%;
+    bottom: 11%;
+    width: 76px;
+  }
+
+  .actor--ch2-squirrel {
+    left: 5%;
+    width: 102px;
+  }
+  .actor--ch2-owl {
+    right: 8%;
+    bottom: 58%;
+    width: 92px;
+  }
+  .actor--ch2-dragon {
+    right: 5%;
+    width: 112px;
+  }
+
+  .chapter-moonlit-bridge {
+    width: 100vw;
+    bottom: 9vh;
+  }
+  .actor--ch3-nine {
+    left: 4%;
+    bottom: 24%;
+    width: 124px;
+  }
+  .actor--ch3-phoenix {
+    right: 4%;
+    top: 18%;
+    width: 120px;
+  }
+
+  .actor--ch4-unicorn {
+    left: 26%;
+    bottom: 26%;
+    width: 124px;
+  }
+  .actor--ch4-fox {
+    left: 3%;
+    width: 88px;
+  }
+  .actor--ch4-rabbit {
+    right: 22%;
+    width: 82px;
+  }
+  .actor--ch4-squirrel {
+    right: 2%;
+    width: 80px;
+  }
+
+  .actor--v-phoenix {
+    left: 54%;
+    top: 16%;
+    width: 74px;
+  }
+  .actor--v-owl {
+    left: 6%;
+    top: 32%;
+    width: 64px;
+  }
+  .actor--v-dragon {
+    right: 4%;
+    bottom: 34%;
+    width: 78px;
+  }
+  .actor--v-unicorn {
+    left: 24%;
+    bottom: 26%;
+    width: 86px;
+  }
+  .actor--v-nine {
+    right: 16%;
+    bottom: 25%;
+    width: 90px;
+  }
+  .actor--v-fox {
+    left: 6%;
+    bottom: 13%;
+    width: 76px;
+  }
+  .actor--v-rabbit {
+    right: 8%;
+    bottom: 13%;
+    width: 70px;
+  }
+  .actor--v-squirrel {
+    left: 36%;
+    bottom: 12%;
+    width: 64px;
+  }
+  .actor--v-hedgehog {
+    left: 55%;
+    bottom: 11%;
+    width: 56px;
+  }
+}
+
+/* ---------- Layered Flora, Water & Wildlife Environmental Animations ---------- */
+.chapter-flora-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fe-sway,
+.fe-sway-slow,
+.fe-sway-fast,
+.fe-pulse,
+.fe-bird,
+.fe-dragonfly,
+.fe-bee,
+.fe-moth,
+.fe-wing,
+.fe-drift-water,
+.fe-ripple {
+  transform-box: fill-box;
+}
+
+.fe-sway {
+  transform-origin: 50% 100%;
+  animation: feSway 4.8s ease-in-out infinite;
+}
+
+.fe-sway-slow {
+  transform-origin: 50% 100%;
+  animation: feSwaySlow 6.8s ease-in-out infinite;
+}
+
+.fe-sway-fast {
+  transform-origin: 50% 100%;
+  animation: feSwayFast 3.6s ease-in-out infinite;
+}
+
+.fe-pulse {
+  transform-origin: 50% 50%;
+  animation: feGlowPulse 3.2s ease-in-out infinite;
+}
+
+.fe-water-shimmer {
+  stroke-dasharray: 18 14;
+  animation: feShimmerFlow 4.2s linear infinite;
+}
+
+.fe-waterfall {
+  animation: feWaterfallFlow 1.35s linear infinite;
+}
+
+.fe-ripple {
+  transform-origin: 50% 50%;
+  animation: feRippleExpand 3.6s ease-out infinite;
+}
+
+.fe-drift-water {
+  transform-origin: 50% 50%;
+  animation: feWaterDrift 5.2s ease-in-out infinite;
+}
+
+.fe-bird {
+  transform-origin: 50% 80%;
+  animation: feBirdBob 4.4s ease-in-out infinite;
+}
+
+.fe-dragonfly {
+  transform-origin: 50% 50%;
+  animation: feDragonflyHover 5.4s ease-in-out infinite;
+}
+
+.fe-bee {
+  transform-origin: 50% 50%;
+  animation: feBeeOrbit 4.2s ease-in-out infinite;
+}
+
+.fe-moth {
+  transform-origin: 50% 50%;
+  animation: feMothFlutter 4.8s ease-in-out infinite;
+}
+
+.fe-wing {
+  transform-origin: 50% 50%;
+  animation: feWingBeat 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes feSway {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50% { transform: rotate(2.8deg); }
+}
+
+@keyframes feSwaySlow {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes feSwayFast {
+  0%, 100% { transform: rotate(-3.2deg); }
+  50% { transform: rotate(3.6deg); }
+}
+
+@keyframes feGlowPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 0.96; transform: scale(1.16); }
+}
+
+@keyframes feShimmerFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -64; }
+}
+
+@keyframes feWaterfallFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -44; }
+}
+
+@keyframes feRippleExpand {
+  0% { transform: scale(0.8); opacity: 0.72; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+@keyframes feWaterDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -2px); }
+}
+
+@keyframes feBirdBob {
+  0%, 82%, 100% { transform: translateY(0) rotate(0deg); }
+  88% { transform: translateY(-2.5px) rotate(-4deg); }
+  94% { transform: translateY(0) rotate(2deg); }
+}
+
+@keyframes feDragonflyHover {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  25% { transform: translate(22px, -12px) rotate(4deg); }
+  55% { transform: translate(12px, 6px) rotate(-5deg); }
+  80% { transform: translate(-18px, -8px) rotate(3deg); }
+}
+
+@keyframes feBeeOrbit {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(18px, -12px); }
+  62% { transform: translate(-12px, -18px); }
+  84% { transform: translate(-16px, 6px); }
+}
+
+@keyframes feMothFlutter {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(14px, -10px) rotate(6deg); }
+  66% { transform: translate(-10px, -6px) rotate(-6deg); }
+}
+
+@keyframes feWingBeat {
+  from { opacity: 0.9; transform: scaleY(1); }
+  to { opacity: 0.55; transform: scaleY(0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fe-sway,
+  .fe-sway-slow,
+  .fe-sway-fast,
+  .fe-pulse,
+  .fe-water-shimmer,
+  .fe-waterfall,
+  .fe-ripple,
+  .fe-drift-water,
+  .fe-bird,
+  .fe-dragonfly,
+  .fe-bee,
+  .fe-moth,
+  .fe-wing {
+    animation: none;
+  }
+}

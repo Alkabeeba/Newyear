@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Scene 7: Until We Meet Again — The Final Thank-You Scene
+   Peaceful starry midnight clearing, waving friends, heartfelt farewell,
+   and slow camera pullback into serene darkness.
+   ========================================================================== */
+
+.fn-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: linear-gradient(180deg, #04091b 0%, #0b1634 54%, #112227 100%);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.fn-camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 48%;
+  will-change: transform;
+}
+
+.fn-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fn-moon {
+  position: absolute;
+  top: clamp(2.2rem, 6vh, 4.4rem);
+  right: clamp(2.6rem, 9vw, 7.5rem);
+  width: clamp(44px, 5vw, 68px);
+  height: clamp(44px, 5vw, 68px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffef7 0%, #eee4c8 60%, #c8d2ec 100%);
+  box-shadow: 0 0 32px rgba(242, 238, 215, 0.65), 0 0 88px rgba(176, 198, 240, 0.35);
+}
+
+.fn-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffcf0;
+  box-shadow: 0 0 8px rgba(255, 246, 210, 0.88);
+  animation: groveSoftPulse 3.6s ease-in-out infinite;
+}
+
+.fn-bg-tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.42;
+  filter: brightness(0.66) saturate(0.92) hue-rotate(-8deg);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.88) 42%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.88) 42%, rgba(0, 0, 0, 1) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fn-env-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fn-lanterns {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.fn-lantern {
+  position: absolute;
+  width: 11px;
+  height: 15px;
+  border-radius: 4px;
+  background: radial-gradient(circle, #fff8d4 0%, #ecc066 72%);
+  box-shadow: 0 0 22px 6px rgba(242, 206, 118, 0.62);
+  opacity: 0.78;
+}
+
+/* All nine waving friends arranged around the glowing clearing */
+.fn-cast {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.fn-actor--phoenix { left: 46%; top: 18%; width: clamp(82px, 8.4vw, 116px); }
+.fn-actor--owl { left: 14%; bottom: 42%; width: clamp(72px, 7vw, 96px); }
+.fn-actor--unicorn { left: 18%; bottom: 14%; width: clamp(102px, 10.6vw, 144px); }
+.fn-actor--nine { right: 18%; bottom: 14%; width: clamp(106px, 11vw, 148px); }
+.fn-actor--dragon { right: 8%; bottom: 26%; width: clamp(88px, 8.8vw, 120px); }
+.fn-actor--fox { left: 9%; bottom: 8%; width: clamp(84px, 8.4vw, 114px); }
+.fn-actor--rabbit { right: 11%; bottom: 8%; width: clamp(76px, 7.6vw, 102px); }
+.fn-actor--squirrel { left: 36%; bottom: 7%; width: clamp(72px, 7.2vw, 98px); }
+.fn-actor--hog { left: 53%; bottom: 7%; width: clamp(64px, 6.2vw, 86px); }
+
+/* Peaceful dusk veil */
+.fn-dusk-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background-color: #030714;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fn-arrival-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 34%,
+    rgba(248, 224, 152, 0.55) 0%,
+    rgba(130, 108, 168, 0.42) 48%,
+    rgba(8, 16, 40, 0.92) 100%
+  );
+}
+
+/* ---------- Heartfelt Thank-You Message ---------- */
+.fn-card {
+  position: relative;
+  z-index: 20;
+  max-width: 35rem;
+  margin-bottom: 6vh;
+  padding: clamp(1.9rem, 4.5vw, 2.8rem) clamp(1.6rem, 4vw, 2.6rem);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: rgba(8, 15, 34, 0.8);
+  border: 1px solid rgba(232, 199, 125, 0.48);
+  box-shadow:
+    inset 0 0 0 5px rgba(8, 15, 34, 0.48),
+    inset 0 0 0 6px rgba(232, 199, 125, 0.16),
+    0 0 42px rgba(232, 199, 125, 0.2),
+    0 24px 60px rgba(2, 5, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.fn-card__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 4vw, 2.55rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f8eed8;
+  text-shadow: 0 2px 18px rgba(232, 199, 125, 0.36);
+}
+
+.fn-card__subtitle {
+  margin-top: 0.35rem;
+  font-family: var(--font-title);
+  font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-magical-gold);
+}
+
+.fn-card__divider {
+  width: 60%;
+  height: 1px;
+  margin: 1.15rem auto;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 199, 125, 0) 0%,
+    rgba(232, 199, 125, 0.65) 50%,
+    rgba(232, 199, 125, 0) 100%
+  );
+}
+
+.fn-card__message {
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.2vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.6;
+  color: #f2e8d5;
+}
+
+.fn-card__farewell {
+  margin-top: 0.95rem;
+  font-family: var(--font-title);
+  font-size: clamp(1.02rem, 2vw, 1.24rem);
+  letter-spacing: 0.08em;
+  color: #f3d997;
+}
+
+.fn-card__signature {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  font-style: italic;
+  color: rgba(242, 232, 213, 0.78);
+}
+
+.fn-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.54rem 1.42rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(232, 199, 125, 0.54);
+  background: rgba(232, 199, 125, 0.12);
+  color: var(--color-warm-cream);
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-fast) var(--ease-gentle),
+    border-color var(--duration-fast) var(--ease-gentle),
+    transform var(--duration-fast) var(--ease-gentle);
+}
+
+.fn-replay-btn:hover {
+  background: rgba(232, 199, 125, 0.24);
+  border-color: var(--color-magical-gold);
+  transform: translateY(-2px);
+}
+
+/* ---------- Final Creator Credit: Al Kabeeba ---------- */
+.fn-credit-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fn-credit-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: fnCreditFloat ease-in-out infinite;
+}
+
+.fn-credit-particle--mote {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 0%, #f3d280 58%, rgba(232, 199, 125, 0) 100%);
+  box-shadow: 0 0 10px rgba(248, 224, 152, 0.85);
+}
+
+.fn-credit-particle--star {
+  background: linear-gradient(135deg, #fffdf5 0%, #f4cf7a 65%, #e8c77d 100%);
+  clip-path: polygon(
+    50% 0%,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0% 50%,
+    38% 38%
+  );
+  filter: drop-shadow(0 0 6px rgba(255, 238, 178, 0.92));
+}
+
+@keyframes fnCreditFloat {
+  0%, 100% {
+    transform: translateY(0) scale(0.82);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.18);
+    opacity: 0.96;
+  }
+}
+
+.fn-credit-card {
+  max-width: 39rem;
+  border-color: rgba(248, 224, 152, 0.58);
+  box-shadow:
+    inset 0 0 0 5px rgba(8, 15, 34, 0.45),
+    inset 0 0 0 6px rgba(248, 224, 152, 0.22),
+    0 0 52px rgba(232, 199, 125, 0.28),
+    0 26px 68px rgba(2, 5, 14, 0.78);
+}
+
+.fn-credit-step {
+  opacity: 0;
+}
+
+.fn-credit__eyebrow {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2vw, 1.32rem);
+  letter-spacing: 0.06em;
+  color: rgba(242, 232, 213, 0.88);
+}
+
+.fn-credit__name {
+  margin-top: 0.45rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.15rem, 5.2vw, 3.35rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #f9e2a4;
+  text-shadow:
+    0 0 18px rgba(248, 218, 134, 0.68),
+    0 0 42px rgba(232, 199, 125, 0.42),
+    0 3px 16px rgba(4, 9, 24, 0.8);
+}
+
+.fn-credit__wish {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.14rem, 2.2vw, 1.38rem);
+  line-height: 1.62;
+  color: #f2e8d5;
+  text-shadow: 0 2px 14px rgba(4, 9, 24, 0.72);
+}
+
+.fn-credit__bye {
+  margin-top: 1.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 2vw, 1.26rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #f7de9c;
+  text-shadow: 0 0 18px rgba(232, 199, 125, 0.38);
+}
+
+.fn-replay-btn--quiet {
+  margin-top: 1.35rem;
+  padding: 0.42rem 1.15rem;
+  font-size: 0.68rem;
+  opacity: 0.72;
+  border-color: rgba(232, 199, 125, 0.38);
+  background: rgba(232, 199, 125, 0.08);
+}
+
+.fn-replay-btn--quiet:hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-credit-particle {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 768px) {
+  .fn-actor--phoenix { left: 42%; top: 20%; width: 64px; }
+  .fn-actor--owl { left: 4%; bottom: 42%; width: 58px; }
+  .fn-actor--unicorn { left: 6%; bottom: 16%; width: 76px; }
+  .fn-actor--nine { right: 6%; bottom: 16%; width: 80px; }
+  .fn-actor--dragon { right: 2%; bottom: 30%; width: 68px; }
+  .fn-actor--fox { left: 4%; bottom: 9%; width: 64px; }
+  .fn-actor--rabbit { right: 4%; bottom: 9%; width: 58px; }
+  .fn-actor--squirrel { left: 31%; bottom: 8%; width: 54px; }
+  .fn-actor--hog { left: 53%; bottom: 8%; width: 48px; }
+
+  .fn-card {
+    margin-bottom: 10vh;
+  }
+}

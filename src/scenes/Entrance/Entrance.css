@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Scene 1: The Whimsical Entrance
+   Soft illustrated storybook fantasy forest with grand clickable wooden doors
+   and a floating speech bubble above the fox.
+   ========================================================================== */
+
+.entrance-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: var(--color-forest-abyss);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+/* Wrapper scaled gently forward during door-opening light transition */
+.entrance-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 56%;
+  will-change: transform;
+}
+
+/* ---------- Layered Forest Background ---------- */
+.entrance-bg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  transition: filter 1.8s var(--ease-gentle);
+}
+
+.entrance-bg--illuminated {
+  filter: brightness(1.16) saturate(1.08);
+}
+
+.entrance-bg__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.entrance-mist {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.entrance-mist--back {
+  height: 36%;
+  background: radial-gradient(
+    ellipse at 50% 72%,
+    rgba(185, 166, 211, 0.14) 0%,
+    rgba(120, 145, 123, 0.12) 45%,
+    rgba(21, 38, 32, 0) 78%
+  );
+  filter: blur(18px);
+}
+
+.entrance-mist--front {
+  height: 24%;
+  background: radial-gradient(
+    ellipse at 50% 90%,
+    rgba(242, 232, 213, 0.1) 0%,
+    rgba(120, 145, 123, 0.08) 48%,
+    rgba(12, 24, 20, 0) 80%
+  );
+  filter: blur(14px);
+}
+
+.entrance-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(12, 24, 20, 0) 38%,
+    rgba(10, 20, 16, 0.42) 78%,
+    rgba(6, 13, 10, 0.72) 100%
+  );
+}
+
+/* ---------- Floating Title ---------- */
+.entrance-header {
+  position: absolute;
+  top: clamp(1rem, 3.2vh, 2.3rem);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  z-index: var(--z-ui);
+  text-align: center;
+  width: min(92vw, 44rem);
+  pointer-events: none;
+}
+
+.entrance-header__title {
+  font-family: var(--font-title);
+  font-size: clamp(1.35rem, 3vw, 2.35rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-warm-cream);
+  text-shadow:
+    0 2px 18px rgba(10, 20, 16, 0.85),
+    0 0 28px rgba(232, 199, 125, 0.32);
+}
+
+.entrance-header__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.45rem;
+}
+
+.entrance-header__line {
+  width: clamp(2.5rem, 8vw, 5.5rem);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 199, 125, 0),
+    rgba(232, 199, 125, 0.78),
+    rgba(232, 199, 125, 0)
+  );
+}
+
+.entrance-header__star {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-magical-gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(232, 199, 125, 0.85);
+}
+
+/* ---------- Center Stage (Grand Doors — Primary Attraction) ---------- */
+.entrance-focal {
+  position: relative;
+  z-index: var(--z-doors);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: clamp(4.5rem, 11vh, 7.5rem);
+  pointer-events: none;
+}
+
+/* ---------- Grand Whimsical Wooden Doors ---------- */
+.doors-assembly {
+  position: relative;
+  width: min(clamp(260px, 37vw, 465px), 56vh);
+  aspect-ratio: 460 / 580;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.doors-arch-glow {
+  position: absolute;
+  inset: -12% -18% -4%;
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(232, 199, 125, 0.24) 0%,
+    rgba(185, 166, 211, 0.14) 38%,
+    rgba(36, 61, 53, 0) 72%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.doors-archway {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 24px 36px rgba(6, 14, 11, 0.72));
+}
+
+.doors-arch-frame,
+.doors-vines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.doors-arch-frame {
+  z-index: 2;
+}
+
+.doors-vines {
+  z-index: 2;
+}
+
+/* Inner arched doorway area (unclipped so 3D doors swing freely outward) */
+.doors-viewport {
+  position: absolute;
+  left: 15.2%;
+  right: 15.2%;
+  top: 11.2%;
+  bottom: 1%;
+  z-index: 3;
+}
+
+/* Luminous enchanted forest pathway behind the doors */
+.doors-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50% 50% 0 0 / 34% 34% 0 0;
+  overflow: hidden;
+  opacity: 0.88;
+  transform: scale(1.01);
+  transform-origin: 50% 48%;
+  box-shadow: inset 0 0 26px rgba(8, 16, 13, 0.72);
+}
+
+.doors-portal__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hinged 3D clickable wooden door pair */
+.doors-pair {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  perspective: 1350px;
+  transform-style: preserve-3d;
+}
+
+.door {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 50%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  will-change: transform, filter;
+  cursor: default;
+  touch-action: manipulation;
+  transition: filter var(--duration-normal) var(--ease-gentle);
+}
+
+.doors-pair--interactive .door {
+  cursor: pointer;
+}
+
+/* Gentle inviting golden radiance on hover or focus */
+.doors-pair--interactive:hover .door,
+.doors-pair--interactive .door:focus-visible {
+  filter: brightness(1.09) drop-shadow(0 0 14px rgba(232, 199, 125, 0.45));
+}
+
+.door:focus-visible {
+  outline: 2px solid var(--color-magical-gold);
+  outline-offset: 4px;
+}
+
+.door:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.door--left {
+  transform-origin: 0% 50%;
+}
+
+.door--right {
+  transform-origin: 100% 50%;
+}
+
+.door__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Warm golden light peeking through the closed center seam */
+.doors-seam-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 199, 125, 0) 0%,
+    rgba(248, 228, 168, 0.65) 50%,
+    rgba(232, 199, 125, 0) 100%
+  );
+  filter: blur(4px);
+  opacity: 0.7;
+}
+
+/* Mossy stone threshold steps */
+.doors-steps {
+  position: absolute;
+  left: -7%;
+  right: -7%;
+  bottom: -4.2%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.doors-step {
+  border-radius: 50% 50% 18% 18% / 60% 60% 25% 25%;
+  background: linear-gradient(180deg, #5d6f62 0%, #3a4a3f 65%, #233028 100%);
+  border: 1px solid rgba(20, 32, 26, 0.85);
+  box-shadow: 0 8px 16px rgba(5, 11, 8, 0.55);
+}
+
+.doors-step--upper {
+  width: 82%;
+  height: 16px;
+}
+
+.doors-step--lower {
+  width: 96%;
+  height: 18px;
+  margin-top: -2px;
+}
+
+/* Warm volumetric golden light spilling outward on open */
+.doors-light-spill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  transform: translate(-50%, -50%) scale(0.15);
+  border-radius: 50%;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 249, 224, 0.92) 0%,
+    rgba(232, 199, 125, 0.52) 22%,
+    rgba(185, 166, 211, 0.22) 45%,
+    rgba(24, 42, 34, 0) 70%
+  );
+  mix-blend-mode: screen;
+}
+
+/* ---------- Illustrated Fox Character & Speech Bubble ---------- */
+.entrance-fox-anchor {
+  position: absolute;
+  bottom: clamp(3.9rem, 9.6vh, 6.8rem);
+  left: calc(50% + min(clamp(130px, 18.5vw, 232px), 28vh) + 12px);
+  z-index: var(--z-characters);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.fox-speech-bubble {
+  position: relative;
+  margin-bottom: 0.45rem;
+  margin-left: 1.4rem;
+  padding: 0.56rem 1.05rem;
+  max-width: min(42vw, 14.5rem);
+  text-align: center;
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, #faf4e6 0%, #efe2c9 100%);
+  border: 1.5px solid rgba(212, 174, 98, 0.85);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 250, 238, 0.7),
+    0 10px 26px rgba(8, 18, 14, 0.45),
+    0 0 18px rgba(232, 199, 125, 0.28);
+  will-change: transform, opacity;
+}
+
+/* Tiny golden magical diamond sparkle on upper-right edge */
+.fox-speech-bubble__sparkle {
+  position: absolute;
+  top: -5px;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, #fffaf0 0%, #e8c77d 100%);
+  transform: rotate(45deg);
+  border-radius: 1px;
+  box-shadow: 0 0 8px rgba(232, 199, 125, 0.9);
+}
+
+.fox-speech-bubble__text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.45vw, 1.18rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--color-enchanted-green);
+  line-height: 1.2;
+}
+
+/* Tapered speech tail pointing cleanly down toward the fox's head */
+.fox-speech-bubble__tail {
+  position: absolute;
+  left: 34%;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: #efe2c9;
+  border-right: 1.5px solid rgba(212, 174, 98, 0.85);
+  border-bottom: 1.5px solid rgba(212, 174, 98, 0.85);
+  transform: rotate(45deg);
+  border-radius: 0 0 2px 0;
+}
+
+.fox-character {
+  width: min(clamp(112px, 13.5vw, 178px), 22vh);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 12px 22px rgba(8, 16, 12, 0.58));
+}
+
+.fox-character__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- Fireflies & Magical Particles ---------- */
+.fireflies-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.firefly--gold {
+  background: radial-gradient(
+    circle,
+    #fffaf0 0%,
+    #f5dc96 42%,
+    rgba(232, 199, 125, 0) 100%
+  );
+  box-shadow: 0 0 12px 3px rgba(232, 199, 125, 0.55);
+}
+
+.firefly--lavender {
+  background: radial-gradient(
+    circle,
+    #fffaff 0%,
+    #d2c0eb 44%,
+    rgba(185, 166, 211, 0) 100%
+  );
+  box-shadow: 0 0 12px 3px rgba(185, 166, 211, 0.55);
+}
+
+.firefly--cream {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #f2e8d5 42%,
+    rgba(242, 232, 213, 0) 100%
+  );
+  box-shadow: 0 0 10px 2px rgba(242, 232, 213, 0.5);
+}
+
+.fireflies-burst-origin {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+}
+
+.burst-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* ---------- Soft Luminous Post-Open Veil (Scene 2 hook) ---------- */
+.entrance-transition-veil {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 246, 218, 0.45) 0%,
+    rgba(232, 199, 125, 0.22) 38%,
+    rgba(185, 166, 211, 0.14) 68%,
+    rgba(24, 42, 34, 0.25) 100%
+  );
+}
+
+/* ---------- Responsive Framing ---------- */
+@media (max-width: 768px) {
+  .entrance-focal {
+    padding-bottom: clamp(6.5rem, 16vh, 9.5rem);
+  }
+
+  .doors-assembly {
+    width: min(clamp(236px, 60vw, 330px), 48vh);
+    margin-right: clamp(1rem, 6vw, 2.5rem);
+  }
+
+  .entrance-fox-anchor {
+    left: auto;
+    right: clamp(0.4rem, 3.2vw, 1.8rem);
+    bottom: clamp(5.2rem, 12.5vh, 7.8rem);
+    align-items: flex-end;
+  }
+
+  .fox-speech-bubble {
+    margin-left: 0;
+    margin-right: 0.15rem;
+    max-width: min(56vw, 11.5rem);
+    padding: 0.46rem 0.88rem;
+  }
+
+  .fox-speech-bubble__tail {
+    left: auto;
+    right: 28%;
+  }
+
+  .fox-character {
+    width: clamp(92px, 24vw, 130px);
+  }
+}
+
+@media (max-width: 480px) {
+  .entrance-header {
+    top: 1rem;
+  }
+
+  .entrance-header__title {
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+
+  .entrance-focal {
+    padding-bottom: clamp(7.2rem, 18vh, 9.5rem);
+  }
+
+  .doors-assembly {
+    width: min(clamp(215px, 62vw, 275px), 44vh);
+    margin-right: 1.5rem;
+  }
+
+  .entrance-fox-anchor {
+    right: 0.35rem;
+    bottom: clamp(5.6rem, 13vh, 7.6rem);
+  }
+
+  .fox-speech-bubble {
+    padding: 0.4rem 0.78rem;
+  }
+
+  .fox-speech-bubble__text {
+    font-size: 0.94rem;
+  }
+
+  .fox-character {
+    width: 84px;
+  }
+}
+
+@media (max-height: 660px) {
+  .entrance-header {
+    top: 0.65rem;
+  }
+
+  .entrance-focal {
+    padding-bottom: 3.6rem;
+  }
+
+  .doors-assembly {
+    width: min(clamp(200px, 32vw, 285px), 52vh);
+  }
+
+  .entrance-fox-anchor {
+    bottom: 3.2rem;
+    left: calc(50% + min(142px, 26vh) + 10px);
+  }
+
+  .fox-character {
+    width: 96px;
+  }
+}

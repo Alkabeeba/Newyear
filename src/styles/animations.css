@@ -1,0 +1,64 @@
+/*
+ * Reusable CSS keyframe primitives for atmospheric and UI transitions.
+ */
+
+@keyframes groveFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes groveFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes groveGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes groveSoftPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-fade-in {
+  animation: groveFadeIn var(--duration-normal) var(--ease-gentle) both;
+}
+
+.anim-gentle-float {
+  animation: groveGentleFloat 4s ease-in-out infinite;
+}
+
+.anim-soft-pulse {
+  animation: groveSoftPulse 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

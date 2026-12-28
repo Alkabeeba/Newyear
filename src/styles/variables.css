@@ -1,0 +1,90 @@
+/*
+ * The Enchanted Wishing Grove — Design Tokens & CSS Variables
+ * Foundation palette established in project direction.
+ */
+
+:root {
+  /* Core Palette */
+  --color-enchanted-green: #243d35;
+  --color-sage: #78917b;
+  --color-magical-gold: #e8c77d;
+  --color-lavender: #b9a6d3;
+  --color-dusty-rose: #d99c9a;
+  --color-warm-cream: #f2e8d5;
+
+  /* Derived Surface & Atmospheric Shades */
+  --color-forest-deep: #152620;
+  --color-forest-abyss: #0c1814;
+  --color-forest-mid: #1d322b;
+  --color-forest-canopy: #2c4a40;
+  --color-moss-highlight: #5a7761;
+  --color-bark-dark: #251d17;
+  --color-bark-mid: #3a2d23;
+  --color-bark-light: #554233;
+  --color-door-wood-dark: #332016;
+  --color-door-wood-mid: #4e3222;
+  --color-door-wood-light: #6d4831;
+  --color-gold-deep: #b89149;
+  --color-gold-bright: #f8e4a8;
+
+  /* Atmospheric Translucent Tones */
+  --color-sage-soft: rgba(120, 145, 123, 0.25);
+  --color-gold-glow: rgba(232, 199, 125, 0.35);
+  --color-gold-soft: rgba(232, 199, 125, 0.16);
+  --color-lavender-mist: rgba(185, 166, 211, 0.22);
+  --color-rose-tint: rgba(217, 156, 154, 0.22);
+  --color-cream-soft: rgba(242, 232, 213, 0.76);
+  --color-cream-border: rgba(242, 232, 213, 0.2);
+  --color-gold-border: rgba(232, 199, 125, 0.42);
+  --color-dialogue-bg: rgba(16, 30, 25, 0.8);
+
+  /* Semantic Aliases */
+  --bg-primary: var(--color-enchanted-green);
+  --bg-surface: var(--color-forest-mid);
+  --bg-deep: var(--color-forest-deep);
+  --text-primary: var(--color-warm-cream);
+  --text-muted: var(--color-cream-soft);
+  --accent-primary: var(--color-magical-gold);
+  --accent-secondary: var(--color-lavender);
+  --accent-tertiary: var(--color-dusty-rose);
+  --accent-nature: var(--color-sage);
+  --border-subtle: var(--color-cream-border);
+  --focus-ring: var(--color-magical-gold);
+
+  /* Typography */
+  --font-title: 'Cinzel', Georgia, 'Palatino Linotype', serif;
+  --font-display: 'Cormorant Garamond', Georgia, 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+  --font-dialogue: 'Cormorant Garamond', Georgia, 'Palatino Linotype', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-fast: 180ms;
+  --duration-normal: 360ms;
+  --duration-slow: 700ms;
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-index Layers */
+  --z-background: 0;
+  --z-scenery: 10;
+  --z-doors: 15;
+  --z-foreground: 20;
+  --z-characters: 25;
+  --z-particles: 30;
+  --z-ui: 40;
+  --z-overlay: 50;
+}

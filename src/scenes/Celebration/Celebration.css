@@ -1,0 +1,207 @@
+/* ==========================================================================
+   Scene 6: New Year Celebration & Layered Fireworks Finale
+   ========================================================================== */
+
+.cb-scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #04091b 0%, #091330 52%, #112229 100%);
+  color: var(--text-primary);
+  isolation: isolate;
+}
+
+.cb-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cb-moon {
+  position: absolute;
+  top: clamp(2rem, 6vh, 4rem);
+  right: clamp(2.5rem, 9vw, 7rem);
+  width: clamp(44px, 5vw, 66px);
+  height: clamp(44px, 5vw, 66px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffef7 0%, #eee4c8 60%, #c8d2ec 100%);
+  box-shadow: 0 0 32px rgba(242, 238, 215, 0.72), 0 0 88px rgba(176, 198, 240, 0.4);
+}
+
+.cb-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fffdf5;
+  box-shadow: 0 0 7px rgba(255, 248, 218, 0.9);
+  animation: groveSoftPulse 3s ease-in-out infinite;
+}
+
+.cb-bg-tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  opacity: 0.34;
+  filter: brightness(0.55) contrast(1.15) saturate(0.85);
+  z-index: 2;
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 1) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.65) 45%, rgba(0, 0, 0, 1) 100%);
+  pointer-events: none;
+}
+
+.cb-light-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.cb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+  display: block;
+}
+
+.cb-cast {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.cb-actor--phoenix { left: 46%; top: 34%; width: clamp(80px, 8.2vw, 112px); }
+.cb-actor--owl { left: 14%; bottom: 32%; width: clamp(72px, 7vw, 96px); }
+.cb-actor--unicorn { left: 21%; bottom: 14%; width: clamp(102px, 10.6vw, 144px); }
+.cb-actor--nine { right: 20%; bottom: 14%; width: clamp(106px, 11vw, 148px); }
+.cb-actor--dragon { right: 9%; bottom: 26%; width: clamp(88px, 8.8vw, 122px); }
+.cb-actor--fox { left: 9%; bottom: 8%; width: clamp(84px, 8.4vw, 116px); }
+.cb-actor--rabbit { right: 11%; bottom: 8%; width: clamp(76px, 7.6vw, 104px); }
+.cb-actor--squirrel { left: 37%; bottom: 7%; width: clamp(72px, 7.2vw, 98px); }
+.cb-actor--hog { left: 53%; bottom: 7%; width: clamp(64px, 6.2vw, 86px); }
+
+/* Synchronised glowing 3 → 2 → 1 countdown */
+.cb-countdown-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18vh;
+  pointer-events: none;
+}
+
+.cb-countdown-num {
+  font-family: var(--font-title);
+  font-size: clamp(5rem, 16vw, 11rem);
+  font-weight: 500;
+  color: #fff8df;
+  text-shadow:
+    0 0 32px rgba(248, 224, 152, 0.96),
+    0 0 72px rgba(232, 199, 125, 0.72),
+    0 6px 28px rgba(4, 9, 26, 0.9);
+}
+
+/* Radiant HAPPY NEW YEAR! 2027 reveal */
+.cb-banner {
+  position: absolute;
+  top: clamp(12%, 17vh, 22%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: min(92vw, 48rem);
+  text-align: center;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cb-banner__title {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 5.6vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #fff8df;
+  text-shadow:
+    0 0 24px rgba(248, 224, 152, 0.92),
+    0 0 54px rgba(232, 199, 125, 0.65),
+    0 4px 24px rgba(4, 9, 26, 0.9);
+}
+
+.cb-banner__year {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 3.2vw, 2.25rem);
+  letter-spacing: 0.24em;
+  color: var(--color-magical-gold);
+  text-shadow: 0 0 24px rgba(248, 224, 152, 0.85);
+}
+
+.cb-banner__subtitle {
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 2vw, 1.38rem);
+  line-height: 1.45;
+  color: var(--color-warm-cream);
+  text-shadow: 0 2px 18px rgba(4, 9, 26, 0.9);
+}
+
+.cb-banner__rule {
+  width: clamp(6rem, 22vw, 14rem);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(248, 224, 152, 0) 0%,
+    rgba(248, 224, 152, 0.92) 50%,
+    rgba(248, 224, 152, 0) 100%
+  );
+}
+
+.cb-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(248, 228, 168, 0.85);
+  background: rgba(16, 24, 54, 0.72);
+  color: var(--color-gold-bright);
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(232, 199, 125, 0.42);
+  transition: transform var(--duration-fast) var(--ease-gentle), box-shadow var(--duration-fast) var(--ease-gentle);
+}
+
+.cb-next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 34px rgba(232, 199, 125, 0.68);
+}
+
+@media (max-width: 768px) {
+  .cb-actor--phoenix { left: 42%; top: 38%; width: 64px; }
+  .cb-actor--owl { left: 4%; bottom: 32%; width: 58px; }
+  .cb-actor--unicorn { left: 6%; bottom: 16%; width: 78px; }
+  .cb-actor--nine { right: 6%; bottom: 16%; width: 82px; }
+  .cb-actor--dragon { right: 2%; bottom: 30%; width: 70px; }
+  .cb-actor--fox { left: 4%; bottom: 9%; width: 66px; }
+  .cb-actor--rabbit { right: 4%; bottom: 9%; width: 60px; }
+  .cb-actor--squirrel { left: 31%; bottom: 8%; width: 56px; }
+  .cb-actor--hog { left: 53%; bottom: 8%; width: 50px; }
+}
